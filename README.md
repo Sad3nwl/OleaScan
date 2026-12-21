@@ -71,8 +71,13 @@ Evaluation will be performed on the test set using:
 - **Student:** Sadeen Abdelrahman
 - **Student ID:** 202311425
 
+## 📁 Repository Structure
+- `Phase_1/`: Phase 1 proposal and documentation.
+- `Phase_2/`: Reserved for Phase 2 deliverables.
+- `Phase_3/`: Reserved for Phase 3 deliverables.
+
 ## 📄 Project Report
-The Phase 1 proposal is available here: [Phase One Report](Project/Phase_One_202311425.pdf).
+The Phase 1 proposal is available here: [Phase 1 Report](Phase_1/Phase_One_202311425.pdf).
 
 ## 📚 References
 - baraah (2025). [Olive v1 – Roboflow Universe](https://universe.roboflow.com/baraah/olive-bpehy). CC BY 4.0.
