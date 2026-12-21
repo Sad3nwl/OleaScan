@@ -3,30 +3,56 @@
 **Olive Leaf Disease Classification Using Deep Learning**
 
 ## 📌 About the Project
-OleaScan is a Computer Vision project that aims to classify olive leaf images into three categories:
+OleaScan is an individual Computer Vision project that aims to classify olive leaf images into three categories and support early identification of olive leaf diseases.
 
-- Healthy
-- Olive Peacock Spot
-- Aculus Olearius
+**Input:** An image of a single olive leaf.  
+**Output:** One of three classes: Healthy, Olive Peacock Spot, or Aculus olearius.
 
-The project explores deep learning techniques to identify olive leaf diseases from images and support early disease detection.
-
-## 🎯 Objectives
-- Build an image classification system for olive leaf diseases.
+## 🎯 Project Objectives
+- Build an image-classification system for olive leaf diseases.
 - Apply image preprocessing and data augmentation.
-- Develop and compare deep learning models.
-- Evaluate model performance using classification metrics.
+- Develop a baseline CNN and compare it with transfer learning.
+- Evaluate performance, especially disease detection recall for each class.
 
-## 🧠 Models
-- Custom Convolutional Neural Network (CNN)
-- MobileNetV2 (Transfer Learning)
+## 🏷️ Classification Classes
+- **Healthy:** An even green leaf with no visible spots or marks.
+- **Olive Peacock Spot:** Round dark spots, often surrounded by a yellow ring.
+- **Aculus olearius:** Mite-damaged leaves that may appear yellow-brown or deformed, without the round spots typical of peacock spot.
 
 ## 📊 Dataset
-The project uses the CNN Olive Dataset by Sinan Uguz.
+The project uses **Olive v1** from Roboflow Universe, published by **baraah**.
 
-Dataset: [CNN Olive Dataset](https://github.com/sinanuguz/CNN_olive_dataset)
+- **Dataset:** [Olive v1 – Roboflow Universe](https://universe.roboflow.com/baraah/olive-bpehy)
+- **Licence:** CC BY 4.0 (attribution required).
+- **Original images:** 2,438
+  - Healthy: 1,114
+  - Olive Peacock Spot: 1,026
+  - Aculus olearius: 298
+- The fourth class, knot disease (38 images), is excluded because it has too few images.
+- The training set also contains Roboflow-augmented copies.
 
-**Note:** Dataset reuse permission and licensing conditions will be verified.
+## 🔬 Data Preparation
+- Split the data into training, validation, and test sets using a stratified 70/15/15 split.
+- Keep copies of the same original image in a single split to reduce data leakage.
+- Keep one version per image in validation and test, and check near-duplicates using image hashing.
+- Resize images to 224 × 224.
+- Apply ImageNet mean and standard deviation normalization for the pretrained model.
+- Inspect colour information using HSV conversion and histograms.
+- Apply augmentation (flips, rotations, and brightness changes) to training images only.
+
+## 🧠 Planned Models
+- **Baseline:** Custom Convolutional Neural Network (CNN) trained from scratch.
+- **Transfer Learning:** Fine-tuned MobileNetV2.
+
+## 📈 Evaluation
+Evaluation will be performed on the test set using:
+- Accuracy
+- Per-class precision and recall
+- Confusion matrix
+
+**Project targets:** test accuracy above 90% and recall of at least 80% for every class.
+
+**Baselines:** random guessing is approximately 33%; always predicting “Healthy” scores approximately 46% (168 of 367 test images). Recall is particularly important because missing a diseased leaf is more costly than a false alarm.
 
 ## 🛠️ Technologies
 - Python
@@ -38,20 +64,19 @@ Dataset: [CNN Olive Dataset](https://github.com/sinanuguz/CNN_olive_dataset)
 - Scikit-learn
 - Google Colab
 
-## 📈 Evaluation
-Models will be evaluated using:
-- Accuracy
-- Precision
-- Recall
-- Macro F1-score
-- Confusion Matrix
-
 ## 👩‍💻 Project Information
 - **Course:** Computer Vision (0135326)
 - **University:** Al-Zaytoonah University of Jordan
 - **Project Type:** Individual
-- **Student:** Sadeen Abdelalrahman
+- **Student:** Sadeen Abdelrahman
 - **Student ID:** 202311425
+
+## 📄 Project Report
+The Phase 1 proposal is available here: [Phase One Report](Project/Phase_One_202311425.pdf).
+
+## 📚 References
+- baraah (2025). [Olive v1 – Roboflow Universe](https://universe.roboflow.com/baraah/olive-bpehy). CC BY 4.0.
+- Sandler, M. et al. (2018). [MobileNetV2: Inverted Residuals and Linear Bottlenecks](https://arxiv.org/abs/1801.04381). CVPR.
 
 ---
 *Developed as an academic Computer Vision project.*
