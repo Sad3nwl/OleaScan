@@ -70,7 +70,7 @@ Evaluation will be performed on the test set using:
 - **Project Type:** Individual
 - **Student:** Sadeen Abdelrahman
 - **Student ID:** 202311425
-
+- 
 ## 📁 Repository Structure
 - `Phase_1/`: Phase 1 proposal and documentation.
 - `Phase_2/`: Reserved for Phase 2 deliverables.
@@ -82,6 +82,5 @@ The Phase 1 proposal is available here: [Phase 1 Report](Phase_1/Phase_One_20231
 ## 📚 References
 - baraah (2025). [Olive v1 – Roboflow Universe](https://universe.roboflow.com/baraah/olive-bpehy). CC BY 4.0.
 - Sandler, M. et al. (2018). [MobileNetV2: Inverted Residuals and Linear Bottlenecks](https://arxiv.org/abs/1801.04381). CVPR.
-
 ---
 *Developed as an academic Computer Vision project.*
