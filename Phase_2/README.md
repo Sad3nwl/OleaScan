@@ -6,29 +6,15 @@ This phase focuses on preparing the olive leaf disease dataset and implementing 
 The workflow follows the practical structure introduced in the Computer Vision course labs.
 
 ## Dataset
-The project uses a labelled olive leaf image dataset containing three classes:
+The prepared dataset contains three labelled classes:
 
 - **Healthy**
 - **Aculus olearius**
 - **Olive peacock spot**
 
-The dataset is organized into three splits:
+It is divided into training, validation, and test sets. The test set is reserved for final evaluation in Phase 3.
 
-```text
-dataset/
-├── train/
-│   ├── Healthy/
-│   ├── Aculus olearius/
-│   └── Olive peacock spot/
-├── val/
-│   ├── Healthy/
-│   ├── Aculus olearius/
-│   └── Olive peacock spot/
-└── test/
-    ├── Healthy/
-    ├── Aculus olearius/
-    └── Olive peacock spot/
-```
+For the class distribution and split counts, see [Dataset Information](dataset_info.md).
 
 ## Preprocessing
 The preprocessing pipeline includes:
@@ -69,10 +55,10 @@ The notebook includes:
 - Validation loss and accuracy.
 - Dataset inspection and sample image visualization.
 
-The test set is intentionally reserved for the final evaluation in Phase 3.
+The test set is intentionally reserved for the final evaluation in Phase 3. Training results should be added to the repository only after the notebook has been executed.
 
 ## Notebook
-`Phase_2.ipynb` contains the complete implementation, including dataset loading, preprocessing, model architecture, training, validation, and visualizations.
+The notebook file is intended to be named `Phase_2.ipynb` and contains the complete implementation, including dataset loading, preprocessing, model architecture, training, validation, and visualizations.
 
 ### Running the Notebook
 1. Open the notebook using Google Colab.
@@ -80,6 +66,9 @@ The test set is intentionally reserved for the final evaluation in Phase 3.
 3. Run the cells sequentially.
 4. Review the training and validation curves.
 5. Download the saved model weights and training history.
+
+## Environment
+Install the dependencies listed in [requirements.txt](requirements.txt). Google Colab already provides the `google.colab` upload/download utilities used by the notebook.
 
 ## Phase 2 Deliverables
 - Prepared and labelled dataset with train, validation, and test splits.
@@ -90,7 +79,7 @@ The test set is intentionally reserved for the final evaluation in Phase 3.
 - Completed Google Colab notebook.
 
 ## Next Phase
-Phase 3 will focus on the final model development, including fine-tuned **MobileNetV2**, model comparison, test-set evaluation, and final performance analysis.
+Phase 3 will focus on final model development, including fine-tuned **MobileNetV2**, model comparison, test-set evaluation, and final performance analysis.
 
 ---
 
