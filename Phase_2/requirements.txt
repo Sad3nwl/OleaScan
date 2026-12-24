@@ -1,0 +1,9 @@
+# Core libraries used by the Phase 2 notebook
+torch
+torchvision
+numpy
+pandas
+matplotlib
+Pillow
+
+# Google Colab provides the google.colab module when running in Colab.
