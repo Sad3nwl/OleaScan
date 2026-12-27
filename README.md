@@ -13,7 +13,6 @@ This project was developed as part of the **Computer Vision course (0135326)** a
 - **Track:** Track A – Image Classification.
 
 ## 🎯 Project Objectives
-
 - Build an image-classification system for olive leaf conditions.
 - Prepare and preprocess an image dataset for model training.
 - Develop a baseline Convolutional Neural Network (CNN).
