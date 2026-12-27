@@ -3,60 +3,102 @@
 **Olive Leaf Disease Classification Using Deep Learning**
 
 ## 📌 About the Project
-OleaScan is an individual Computer Vision project that aims to classify olive leaf images into three categories and support early identification of olive leaf diseases.
 
-**Input:** An image of a single olive leaf.  
-**Output:** One of three classes: Healthy, Olive Peacock Spot, or Aculus olearius.
+OleaScan is an individual Computer Vision project that uses deep learning to classify olive leaf images into three categories. The goal is to support the early identification of visible olive leaf diseases.
+
+- **Input:** An image of a single olive leaf.
+- **Output:** One of three classes: Healthy, Olive Peacock Spot, or Aculus olearius.
+- **Track:** Track A – Image Classification.
 
 ## 🎯 Project Objectives
-- Build an image-classification system for olive leaf diseases.
-- Apply image preprocessing and data augmentation.
-- Develop a baseline CNN and compare it with transfer learning.
-- Evaluate performance, especially disease detection recall for each class.
+
+- Build an image-classification system for olive leaf conditions.
+- Prepare and preprocess an image dataset for model training.
+- Develop a baseline Convolutional Neural Network (CNN).
+- Experiment with model improvements and select the final model using validation data.
+- Evaluate the selected model on the held-out test set and analyse its errors.
 
 ## 🏷️ Classification Classes
-- **Healthy:** An even green leaf with no visible spots or marks.
-- **Olive Peacock Spot:** Round dark spots, often surrounded by a yellow ring.
-- **Aculus olearius:** Mite-damaged leaves that may appear yellow-brown or deformed, without the round spots typical of peacock spot.
+
+- **Healthy:** Olive leaves without visible disease symptoms.
+- **Olive Peacock Spot:** Leaves showing characteristic dark, often circular spots.
+- **Aculus olearius:** Leaves affected by mite damage, which may appear yellow-brown or deformed.
 
 ## 📊 Dataset
-The project uses **Olive v1** from Roboflow Universe, published by **baraah**.
 
-- **Dataset:** [Olive v1 – Roboflow Universe](https://universe.roboflow.com/baraah/olive-bpehy)
+The project uses the **Olive Dataset** published by **baraah** on Roboflow Universe.
+
+- **Source:** [Olive Dataset – Roboflow Universe](https://universe.roboflow.com/baraah/olive-bpehy)
 - **Licence:** CC BY 4.0 (attribution required).
-- **Original images:** 2,438
-  - Healthy: 1,114
-  - Olive Peacock Spot: 1,026
-  - Aculus olearius: 298
-- The fourth class, knot disease (38 images), is excluded because it has too few images.
-- The training set also contains Roboflow-augmented copies.
+- **Phase 1 documented version:** 2,438 images across the three selected classes. The knot disease class was excluded from the project scope.
+- **Phase 2 prepared dataset:** 3,230 images after further cleaning, organization, and preparation of the same underlying dataset source, before data augmentation.
+
+### Phase 2 Dataset Distribution
+
+| Class | Train | Validation | Test | Total |
+|---|---:|---:|---:|---:|
+| Healthy | 1,490 | 165 | 166 | 1,821 |
+| Aculus olearius | 298 | 45 | 45 | 388 |
+| Olive peacock spot | 718 | 152 | 151 | 1,021 |
+| **Total** | **2,506** | **362** | **362** | **3,230** |
+
+The Phase 2 test split was kept separate from model training and validation. It is reserved for the final evaluation in Phase 3.
+
+- **Dataset download:** [Prepared dataset on Google Drive](https://drive.google.com/file/d/1CPKG8rviJ2Y1jUwSDo4DXGJ89Crgyd6W/view?usp=sharing)
 
 ## 🔬 Data Preparation
-- Split the data into training, validation, and test sets using a stratified 70/15/15 split.
-- Keep copies of the same original image in a single split to reduce data leakage.
-- Keep one version per image in validation and test, and check near-duplicates using image hashing.
-- Resize images to 224 × 224.
-- Apply ImageNet mean and standard deviation normalization for the pretrained model.
-- Inspect colour information using HSV conversion and histograms.
-- Apply augmentation (flips, rotations, and brightness changes) to training images only.
 
-## 🧠 Planned Models
-- **Baseline:** Custom Convolutional Neural Network (CNN) trained from scratch.
-- **Transfer Learning:** Fine-tuned MobileNetV2.
+The Phase 2 preparation and baseline workflow includes:
+
+- Organizing the images into class folders and separate training, validation, and test splits.
+- Checking image readability and class labels.
+- Resizing images to 224 × 224 pixels.
+- Converting images to tensors and applying ImageNet normalization.
+- Applying random horizontal flips and rotations to training images only.
+- Keeping validation preprocessing deterministic.
+- Using the validation split for model selection; the test split is not used for training or tuning.
+
+## 🧠 Model Development
+
+- **Phase 2 baseline:** A custom CNN trained from scratch.
+- **Phase 3:** The baseline is extended through controlled experiments. The final model will be selected using validation results before the held-out test set is evaluated.
+
+### Phase 2 Baseline Configuration
+
+| Setting | Value |
+|---|---|
+| Architecture | Custom OliveCNN |
+| Image size | 224 × 224 |
+| Batch size | 32 |
+| Optimizer | Adam |
+| Learning rate | 0.001 |
+| Epochs | 15 |
+| Random seed | 42 |
+
+### Phase 2 Validation Results
+
+- **Best validation accuracy:** 86.46% (best-accuracy checkpoint at epoch 14).
+- **Aculus olearius recall:** 0.44.
+- **Healthy recall:** 0.96.
+- **Olive peacock spot recall:** 0.89.
+
+These are Phase 2 validation results, not final test results. The Phase 3 test evaluation will be reported separately after the final model has been selected.
 
 ## 📈 Evaluation
-Evaluation will be performed on the test set using:
+
+The project uses the following classification metrics:
+
 - Accuracy
 - Per-class precision and recall
 - Confusion matrix
+- Error analysis of misclassified test images
 
-**Project targets:** test accuracy above 90% and recall of at least 80% for every class.
-
-**Baselines:** random guessing is approximately 33%; always predicting “Healthy” scores approximately 46% (168 of 367 test images). Recall is particularly important because missing a diseased leaf is more costly than a false alarm.
+The Phase 1 proposal recorded chance-level performance of approximately 33% and an always-Healthy reference of approximately 46% on its original test split. These historical Phase 1 references are contextual baselines and are not directly comparable to Phase 2 validation results because the dataset preparation and evaluation split differ.
 
 ## 🛠️ Technologies
+
 - Python
-- TensorFlow / Keras
+- PyTorch
 - OpenCV
 - NumPy
 - Pandas
@@ -65,22 +107,42 @@ Evaluation will be performed on the test set using:
 - Google Colab
 
 ## 👩‍💻 Project Information
+
 - **Course:** Computer Vision (0135326)
 - **University:** Al-Zaytoonah University of Jordan
 - **Project Type:** Individual
 - **Student:** Sadeen Abdelrahman
 - **Student ID:** 202311425
-- 
-## 📁 Repository Structure
-- `Phase_1/`: Phase 1 proposal and documentation.
-- `Phase_2/`: Reserved for Phase 2 deliverables.
-- `Phase_3/`: Reserved for Phase 3 deliverables.
 
-## 📄 Project Report
-The Phase 1 proposal is available here: [Phase 1 Report](Phase_1/Phase_One_202311425.pdf).
+## 📁 Repository Structure
+
+```text
+OleaScan/
+├── Phase_1/
+│   └── Phase_One_202311425.pdf
+├── Phase_2/
+│   ├── Phase2_202311425 (1).ipynb
+│   ├── Phase2_202311425 (1).pdf
+│   ├── README.md
+│   ├── dataset_info.md
+│   └── requirements.txt
+├── Phase_3/
+│   └── (in progress)
+└── README.md
+```
+
+## 📄 Project Deliverables
+
+- [Phase 1 – Proposal](Phase_1/Phase_One_202311425.pdf)
+- [Phase 2 – Notebook](Phase_2/Phase2_202311425%20(1).ipynb)
+- [Phase 2 – Progress Report](Phase_2/Phase2_202311425%20(1).pdf)
+- [Phase 2 – Documentation](Phase_2/README.md)
 
 ## 📚 References
-- baraah (2025). [Olive v1 – Roboflow Universe](https://universe.roboflow.com/baraah/olive-bpehy). CC BY 4.0.
+
+- baraah. [Olive Dataset – Roboflow Universe](https://universe.roboflow.com/baraah/olive-bpehy). CC BY 4.0.
 - Sandler, M. et al. (2018). [MobileNetV2: Inverted Residuals and Linear Bottlenecks](https://arxiv.org/abs/1801.04381). CVPR.
+
 ---
+
 *Developed as an academic Computer Vision project.*
