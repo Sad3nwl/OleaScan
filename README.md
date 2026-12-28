@@ -5,13 +5,11 @@
 ## 📌 About the Project
 
 OleaScan is an individual Computer Vision project that uses deep learning to classify olive leaf images into three categories. The goal is to support the early identification of visible olive leaf diseases.
-
 This project was developed as part of the **Computer Vision course (0135326)** at **Al-Zaytoonah University of Jordan**. Its workflow and implementation are guided by the concepts, methods, and practical topics covered in the university course, and are applied to the olive leaf disease classification problem.
 
 - **Input:** An image of a single olive leaf.
 - **Output:** One of three classes: Healthy, Olive Peacock Spot, or Aculus olearius.
 - **Track:** Track A – Image Classification.
-
 ## 🎯 Project Objectives
 - Build an image-classification system for olive leaf conditions.
 - Prepare and preprocess an image dataset for model training.
